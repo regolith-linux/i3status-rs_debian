@@ -171,6 +171,7 @@ words:
   - RRGGBB
   - RRGGBBAA
   - rsplit
+  - rssi
   - rtattr
   - rtattrs
   - rtmsg
@@ -197,6 +198,8 @@ words:
   - statvfs
   - stdbuf
   - stefanzweifel
+  - strasse
+  - straße
   - strftime
   - swayipc
   - swaync
