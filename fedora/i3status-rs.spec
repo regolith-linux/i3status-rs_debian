@@ -42,5 +42,5 @@ replacement for i3status, written in pure Rust
 %files -f i3status-rs.files
 
 %changelog
-* Fri Nov 20 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
+* Wed Dec 02 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
