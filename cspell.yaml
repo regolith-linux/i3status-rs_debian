@@ -83,6 +83,7 @@ words:
   - Greshake
   - gruvbox
   - gsettings
+  - gvariant
   - HHMM
   - horiz
   - hypot
@@ -99,6 +100,7 @@ words:
   - indx
   - inet
   - inotify
+  - inputd
   - iowait
   - ipapi
   - itertools
@@ -118,6 +120,7 @@ words:
   - metno
   - milli
   - mogrify
+  - mozc
   - mpDris2
   - mpris
   - mullvad
