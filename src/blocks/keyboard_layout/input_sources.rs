@@ -93,7 +93,10 @@ async fn configured_sources() -> Vec<(String, String)> {
             parse_sources(&String::from_utf8_lossy(&output.stdout))
         }
         Ok(output) => {
-            debug!("gsettings failed: {}", String::from_utf8_lossy(&output.stderr));
+            debug!(
+                "gsettings failed: {}",
+                String::from_utf8_lossy(&output.stderr)
+            );
             Vec::new()
         }
         Err(err) => {
@@ -120,9 +123,7 @@ fn source_id(
         (layout, "") => Some(layout.to_owned()),
         (layout, variant) => Some(format!("{layout}+{variant}")),
     };
-    if let Some((kind, id)) = usize::try_from(position)
-        .ok()
-        .and_then(|p| sources.get(p))
+    if let Some((kind, id)) = usize::try_from(position).ok().and_then(|p| sources.get(p))
         && (kind != "xkb" || xkb.as_ref().is_none_or(|xkb| xkb == id))
     {
         return Some(id.clone());
@@ -185,7 +186,10 @@ trait FlashbackInputSources {
     /// of the current source.
     fn get_input_sources(
         &self,
-    ) -> zbus::Result<(Vec<(u32, String, String, bool)>, HashMap<String, OwnedValue>)>;
+    ) -> zbus::Result<(
+        Vec<(u32, String, String, bool)>,
+        HashMap<String, OwnedValue>,
+    )>;
 
     #[zbus(signal)]
     fn changed(&self) -> zbus::Result<()>;
@@ -236,7 +240,10 @@ mod tests {
     fn layout_decides_when_the_position_does_not_fit() {
         // GNOME Flashback skipped a source it couldn't load, so its numbers are shifted.
         let list = sources(&[("ibus", "broken"), ("xkb", "us"), ("xkb", "fr+azerty")]);
-        assert_eq!(source_id(&list, 1, "fr", "azerty"), Some("fr+azerty".into()));
+        assert_eq!(
+            source_id(&list, 1, "fr", "azerty"),
+            Some("fr+azerty".into())
+        );
         // A position past the end of the setting (the setting changed since).
         assert_eq!(source_id(&list, 7, "us", ""), Some("us".into()));
         // A layout that isn't in the setting is shown as the setting would write it.
