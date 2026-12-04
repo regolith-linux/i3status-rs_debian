@@ -8,7 +8,7 @@ command = "/usr/libexec/i3status-rs/regolith-bar-time date '%a-%d/%m/%y'"
 json = true
 hide_when_empty = true
 interval = 5
-format = "\uf073 $text.pango-str()"
+format = "^icon_calendar $text.pango-str()"
 [[block.click]]
 button = "left"
 cmd = "regolith-control-center datetime"
