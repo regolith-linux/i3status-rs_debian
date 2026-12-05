@@ -40,7 +40,16 @@ replacement for i3status, written in pure Rust
    | sort -u | sed -E 's|^(/etc/.*)$|%config(noreplace) \1|') > i3status-rs.files
 
 %files -f i3status-rs.files
+%dir /etc/regolith
+%dir /etc/regolith/i3status-rust
+%dir /usr/libexec/i3status-rs
+%dir /usr/share/i3status-rust
+%dir /usr/share/i3status-rust/icons
+%dir /usr/share/i3status-rust/themes
+%dir /usr/share/regolith
+%dir /usr/share/regolith/i3status-rust
+%dir /usr/share/regolith/i3status-rust/conf.d
 
 %changelog
-* Wed Dec 02 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
+* Sat Dec 05 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
