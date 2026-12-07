@@ -1,7 +1,9 @@
 [[block]]
 id = "battery"
 block = "battery"
-format = " $icon\u2009 $percentage "
+# With the look: the symbol and colour follow the percentage as in the X11
+# bar, and a charging or discharging battery shows its direction after it.
+format = " $icon\u2009 $percentage {$direction.pango-str() |}"
 # Hidden while there is no battery, e.g. on a desktop or after UPower stops
 missing_format = ""
 device = "DisplayDevice"

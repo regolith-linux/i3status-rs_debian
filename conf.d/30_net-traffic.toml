@@ -1,3 +1,7 @@
 [[block]]
 id = "net-traffic"
 block = "net"
+# Its icons ("LO" for the loopback) stand in for a reading here, so they keep
+# the reading's colour rather than the look's symbol colour.
+[block.theme_overrides]
+icon_fg = "none"

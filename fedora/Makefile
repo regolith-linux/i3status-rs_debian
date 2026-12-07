@@ -26,7 +26,8 @@ build:
 
 .PHONY: check
 check:
-	@echo 'no upstream tests'
+	sh debian/test-regolith-bar-time
+	cargo test --release --locked --offline
 
 .PHONY: install-i3status-rs
 install-i3status-rs:

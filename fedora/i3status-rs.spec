@@ -12,6 +12,7 @@ Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  make
 BuildRequires:  cargo
 BuildRequires:  rust
+BuildRequires:  pkgconfig(pango)
 BuildRequires:  cmake
 BuildRequires:  git-core
 BuildRequires:  clang-devel
@@ -32,6 +33,9 @@ replacement for i3status, written in pure Rust
 %set_build_flags
 %make_build -f fedora/Makefile build
 
+%check
+make -f fedora/Makefile check
+
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir}
 # single-binary compiled package: own everything the build installed
@@ -51,5 +55,5 @@ replacement for i3status, written in pure Rust
 %dir /usr/share/regolith/i3status-rust/conf.d
 
 %changelog
-* Sat Dec 05 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
+* Mon Dec 07 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
