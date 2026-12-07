@@ -4,8 +4,17 @@
 # here: an empty file there removes the block. A `[[block]]` there with
 # one of the `id` values used here changes, moves or (with
 # `remove = true`) removes that block.
+#
+# The blocks take their colours and symbols from the active Regolith look,
+# like the X11 session's bar: its i3xrocks.* resources are read each time the
+# bar starts (sway restarts it when the look changes). Whatever the look does
+# not define comes from the theme and icon set named here, which are also what
+# the bar shows when there is no look at all. Entries in [theme.overrides] and
+# [icons.overrides] take precedence over the look.
 [theme]
 theme = "semi-native"
+regolith_look = true
 
 [icons]
 icons = "awesome4"
+regolith_look = true
