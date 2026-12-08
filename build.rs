@@ -5,14 +5,23 @@ fn main() {
         .args(["rev-parse", "--short", "HEAD"])
         .env("GIT_CONFIG_GLOBAL", "/dev/null")
         .output()
-        .map(|o| String::from_utf8(o.stdout).unwrap());
+        .ok()
+        .filter(|o| o.status.success())
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .filter(|s| !s.trim().is_empty());
     let date = Command::new("git")
         .args(["log", "--pretty=format:'%ad'", "-n1", "--date=short"])
         .env("GIT_CONFIG_GLOBAL", "/dev/null")
         .output()
-        .map(|o| String::from_utf8(o.stdout).unwrap());
-    if let Ok(hash) = hash
-        && let Ok(date) = date
+        .ok()
+        .filter(|o| o.status.success())
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .filter(|s| !s.trim().is_empty());
+    // Outside a git checkout (a release tarball, a distribution build) git fails
+    // and prints nothing: the version is then the plain package version, not
+    // "(commit  )" with an empty hash and date.
+    if let Some(hash) = hash
+        && let Some(date) = date
     {
         let ver = format!(
             "{} (commit {} {})",
