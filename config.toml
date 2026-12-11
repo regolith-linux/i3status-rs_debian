@@ -12,9 +12,12 @@ regolith_look = true
 icons = "awesome4"
 regolith_look = true
 
-# The active keyboard layout, updated as soon as it changes, as the
-# keyboard-layout blocklet shows it in the X11 session. A left click opens
-# the keyboard settings, where input sources are added and removed.
+# The current input source, updated as soon as it changes, as the
+# keyboard-layout blocklet shows it in the X11 session: its id in Settings >
+# Keyboard (us, de+neo, mozc-jp), from the input-source service that
+# regolith-inputd publishes. While that service isn't running, sway's name for
+# the active layout. A left click opens the keyboard settings, where input
+# sources are added and removed.
 [[block]]
 block = "keyboard_layout"
 # Only with a keyboard that has a layout: without one (a headless or remote
@@ -22,6 +25,7 @@ block = "keyboard_layout"
 # bar starts.
 if_command = "swaymsg -t get_inputs -r | grep -q '\"xkb_active_layout_name\": *\"'"
 driver = "sway"
+input_sources = true
 format = " \uf11c $layout "
 [[block.click]]
 button = "left"
@@ -67,6 +71,17 @@ driver = "upower"
 [[block.click]]
 button = "left"
 cmd = "regolith-control-center power"
+
+[[block]]
+block = "backlight"
+# The brightness of the built-in screen, as the X11 bar's brightness block
+# shows it. The wheel steps it by 5%, as the brightness keys do, between 5%
+# and 100%. Hidden while there is no backlight, e.g. on a desktop.
+missing_format = ""
+# A left click does nothing, as in the X11 bar (the block's default jumps
+# between 5% and 100%)
+[[block.click]]
+button = "left"
 
 [[block]]
 block = "rofication"

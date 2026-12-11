@@ -21,6 +21,7 @@
 //! `format` | A string to customise the output of this block. See below for available placeholders. | `" $layout "`
 //! `sway_kb_identifier` | Identifier of the device you want to monitor, as found in the output of `swaymsg -t get_inputs`. | Defaults to first input found
 //! `mappings` | Map `layout (variant)` to custom short name. | `None`
+//! `input_sources` | Show the current input source of the session's input-source service instead of the driver's layout, while the service runs. See below. | `false`
 //!
 //! `interval` is deprecated and will be removed in v0.35.0.
 //!
@@ -29,7 +30,28 @@
 //! `layout` | Keyboard layout name | String
 //! `variant`| Keyboard variant name or `N/A` if not applicable | String
 //!
+//! ## Input sources
+//!
+//! GNOME keeps the user's input sources in the `org.gnome.desktop.input-sources sources`
+//! setting, as `(type, id)` pairs such as `('xkb', 'de+neo')` or `('ibus', 'mozc-jp')`. GNOME
+//! Flashback publishes the sources and the current one on the session bus as
+//! `org.gnome.Flashback.InputSources`, and so does regolith-inputd in sway. With
+//! `input_sources = true`, while that service runs and has a current source, `$layout` is the
+//! source's id (`us`, `de+neo`, `mozc-jp`) and `$variant` is `N/A`. The block follows the service
+//! as its sources change and as it starts, stops or is replaced. Without the service, the driver
+//! shows the layout as it does without the option.
+//!
 //! # Examples
+//!
+//! Show the current input source in sway, and sway's layout name while there is no
+//! input-source service:
+//!
+//! ```toml
+//! [[block]]
+//! block = "keyboard_layout"
+//! driver = "sway"
+//! input_sources = true
+//! ```
 //!
 //! Listen to D-Bus for changes:
 //!
@@ -93,6 +115,9 @@ use kbdd_bus::KbddBus;
 mod sway;
 use sway::Sway;
 
+mod input_sources;
+use input_sources::InputSources;
+
 mod xkb_event;
 use xkb_event::XkbEvent;
 
@@ -107,6 +132,7 @@ pub struct Config {
     pub interval: Seconds,
     pub sway_kb_identifier: Option<String>,
     pub mappings: Option<HashMap<String, String>>,
+    pub input_sources: bool,
 }
 
 #[derive(Deserialize, Debug, SmartDefault, Clone, Copy)]
@@ -131,20 +157,38 @@ pub(crate) fn prepare(config: &Config) -> Result<Arc<BlockPlan>> {
 pub(crate) async fn run(config: &Config, api: &CommonApi, plan: &Arc<BlockPlan>) -> Result<()> {
     let output_main = plan.output("main")?;
 
-    let mut backend: Box<dyn Backend> = match config.driver {
-        KeyboardLayoutDriver::LocaleBus => Box::new(LocaleBus::new().await?),
-        KeyboardLayoutDriver::KbddBus => Box::new(KbddBus::new().await?),
-        KeyboardLayoutDriver::Sway => Box::new(Sway::new(config.sway_kb_identifier.clone()).await?),
-        KeyboardLayoutDriver::XkbEvent
-        | KeyboardLayoutDriver::SetXkbMap
-        | KeyboardLayoutDriver::XkbSwitch => Box::new(XkbEvent::new().await?),
+    let mut sources = match config.input_sources {
+        true => Some(InputSources::new().await?),
+        false => None,
     };
+    // The driver runs only while the input-source service gives no current source: without a
+    // keyboard, for one, the sway driver fails to start.
+    let mut backend: Option<Box<dyn Backend>> = None;
 
     loop {
+        let current_source = match &sources {
+            Some(sources) => sources.current().await,
+            None => None,
+        };
         let Info {
             mut layout,
             variant,
-        } = backend.get_info().await?;
+        } = match current_source {
+            Some(id) => {
+                backend = None;
+                Info {
+                    layout: id,
+                    variant: None,
+                }
+            }
+            None => {
+                let backend = match &mut backend {
+                    Some(backend) => backend,
+                    None => backend.insert(new_backend(config).await?),
+                };
+                backend.get_info().await?
+            }
+        };
 
         let variant = variant.unwrap_or_else(|| "N/A".into());
         if let Some(mappings) = &config.mappings
@@ -160,8 +204,38 @@ pub(crate) async fn run(config: &Config, api: &CommonApi, plan: &Arc<BlockPlan>)
         });
         api.set_widget(widget)?;
 
-        backend.wait_for_change().await?;
+        let change = async {
+            match (&mut sources, &mut backend) {
+                (Some(sources), Some(backend)) => select! {
+                    result = sources.wait_for_change() => result,
+                    result = backend.wait_for_change() => result,
+                },
+                (Some(sources), None) => sources.wait_for_change().await,
+                (None, backend) => {
+                    backend
+                        .as_mut()
+                        .error("No keyboard layout driver")?
+                        .wait_for_change()
+                        .await
+                }
+            }
+        };
+        select! {
+            result = change => result?,
+            _ = api.wait_for_update_request() => (),
+        }
     }
+}
+
+async fn new_backend(config: &Config) -> Result<Box<dyn Backend>> {
+    Ok(match config.driver {
+        KeyboardLayoutDriver::LocaleBus => Box::new(LocaleBus::new().await?),
+        KeyboardLayoutDriver::KbddBus => Box::new(KbddBus::new().await?),
+        KeyboardLayoutDriver::Sway => Box::new(Sway::new(config.sway_kb_identifier.clone()).await?),
+        KeyboardLayoutDriver::XkbEvent
+        | KeyboardLayoutDriver::SetXkbMap
+        | KeyboardLayoutDriver::XkbSwitch => Box::new(XkbEvent::new().await?),
+    })
 }
 
 #[async_trait]

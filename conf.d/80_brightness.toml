@@ -1,0 +1,11 @@
+[[block]]
+id = "brightness"
+block = "backlight"
+# The brightness of the built-in screen, as the X11 bar's brightness block
+# shows it. The wheel steps it by 5%, as the brightness keys do, between 5%
+# and 100%. Hidden while there is no backlight, e.g. on a desktop.
+missing_format = ""
+# A left click does nothing, as in the X11 bar (the block's default jumps
+# between 5% and 100%)
+[[block.click]]
+button = "left"

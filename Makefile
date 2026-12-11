@@ -1,6 +1,6 @@
 build:
 	mkdir -p debian/tmp_files/.cargo
-	CARGO_HOME=debian/tmp_files/.cargo cargo build --release
+	CARGO_HOME=debian/tmp_files/.cargo cargo build --release --features speedtest
 
 clean:
 	cargo clean
