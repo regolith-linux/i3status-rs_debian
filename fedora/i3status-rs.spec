@@ -55,5 +55,5 @@ make -f fedora/Makefile check
 %dir /usr/share/regolith/i3status-rust/conf.d
 
 %changelog
-* Mon Dec 07 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
+* Thu Dec 10 2026 Joseph Moon <joemoonmeta@meta.com> - 0.40.0-4
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
