@@ -56,6 +56,8 @@ install-i3status-rs:
 	$(INSTALL) -d "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d"
 	$(CP) conf.d/80_battery.toml "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d/"
 	$(INSTALL) -d "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d"
+	$(CP) conf.d/80_brightness.toml "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d/"
+	$(INSTALL) -d "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d"
 	$(CP) conf.d/80_rofication.toml "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d/"
 	$(INSTALL) -d "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d"
 	$(CP) conf.d/80_volume.toml "$(DESTDIR)/usr/share/regolith/i3status-rust/conf.d/"
