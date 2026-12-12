@@ -1,3 +1,17 @@
+i3status-rs (0.40.1-1) resolute; urgency=medium
+
+  * New upstream release 0.40.1
+  * Build the speedtest block, which 0.40.1 puts behind a cargo feature
+
+  [ rego-port-bot ]
+  * feat: build the bar from package and user conf.d fragments
+  * fix: show AM or PM with the 12-hour clock
+  * feat: take the blocks' colours and symbols from the Regolith look
+  * fix: make conf.d follow the look like config.toml
+  * feat: add a brightness block like the X11 bar's
+
+ -- Regolith Linux <regolith.linux@gmail.com>  Wed, 09 Dec 2026 21:47:03 -0800
+
 i3status-rs (0.40.0-4) resolute; urgency=medium
 
   [ rego-port-bot ]
