@@ -8,6 +8,9 @@ ignorePaths:
   - testdata/
   # Debian packaging: maintainer names and past changelog entries
   - debian/
+  # Fedora packaging: RPM spec and Makefile vocabulary
+  - fedora/
+  - .copr/
 ignoreRegExpList:
   # Ignore usernames that are @'d
   - /@[\w-]*/g
