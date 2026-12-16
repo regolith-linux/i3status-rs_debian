@@ -11,6 +11,7 @@ ignorePaths:
   # Fedora packaging: RPM spec and Makefile vocabulary
   - fedora/
   - .copr/
+  - .packit.yaml
 ignoreRegExpList:
   # Ignore usernames that are @'d
   - /@[\w-]*/g

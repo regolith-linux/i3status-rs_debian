@@ -13,6 +13,7 @@ extend-exclude = [
     # Fedora packaging (generated spec and Makefiles)
     "fedora/",
     ".copr/",
+    ".packit.yaml",
 ]
 
 # Identifiers are defined using unicode's XID_Continue which includes [a-zA-Z0-9_].
