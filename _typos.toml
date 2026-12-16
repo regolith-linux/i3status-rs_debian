@@ -10,6 +10,9 @@ extend-exclude = [
     "target/",
     # past entries of the Debian changelog are not rewritten
     "debian/changelog",
+    # Fedora packaging (generated spec and Makefiles)
+    "fedora/",
+    ".copr/",
 ]
 
 # Identifiers are defined using unicode's XID_Continue which includes [a-zA-Z0-9_].
