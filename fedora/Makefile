@@ -22,12 +22,12 @@ unexport PREFIX LIBDIR SYSCONFDIR BUILDDIR INSTALL CP PYTHON MESON_FLAGS
 all: build
 
 build:
-	cargo build --release
+	cargo build --release --features speedtest
 
 .PHONY: check
 check:
 	sh debian/test-regolith-bar-time
-	cargo test --release --locked --offline
+	cargo test --release --features speedtest --locked --offline
 
 .PHONY: install-i3status-rs
 install-i3status-rs:
